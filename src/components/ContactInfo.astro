@@ -1,0 +1,27 @@
+---
+interface ContactItem {
+	label: string;
+	value: string;
+	href?: string;
+}
+
+interface Props {
+	items: ContactItem[];
+}
+
+const { items } = Astro.props;
+---
+<div class="contact-info">
+	{items.map((item) => (
+		<div class="contact-info__item">
+			<span class="contact-info__label">{item.label}</span>
+			<span class="contact-info__value">
+				{item.href ? (
+					<a href={item.href}>{item.value}</a>
+				) : (
+					item.value
+				)}
+			</span>
+		</div>
+	))}
+</div>

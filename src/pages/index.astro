@@ -1,0 +1,63 @@
+---
+import { getEmDashCollection, getTaxonomyTerms, getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import CategoryFilter from "../components/CategoryFilter.astro";
+
+const settings = await getSiteSettings();
+const siteTitle = settings?.title || "Portfolio";
+const tagline = settings?.tagline || "";
+
+const categories = await getTaxonomyTerms("category");
+
+const { entries: projects, cacheHint } = await getEmDashCollection("projects", {
+	orderBy: { published_at: "desc" },
+});
+Astro.cache.set(cacheHint);
+
+// Get category for each project
+import { getEntryTerms } from "emdash";
+const projectsWithCategory = await Promise.all(
+	projects.map(async (project) => {
+		const terms = await getEntryTerms("projects", project.data.id, "category");
+		return {
+			...project,
+			categoryLabel: terms[0]?.label || null,
+		};
+	})
+);
+---
+<Base title={siteTitle} description={tagline}>
+	<section class="hero">
+		<div class="container">
+			<h1 class="hero__title">{siteTitle}</h1>
+			{tagline && <p class="hero__tagline">{tagline}</p>}
+			{categories.length > 0 && (
+				<CategoryFilter terms={categories} />
+			)}
+		</div>
+	</section>
+
+	<section class="container">
+		{projectsWithCategory.length > 0 ? (
+			<div class="project-grid">
+				{projectsWithCategory.map((project) => (
+					<ProjectCard
+						title={project.data.title}
+						href={`/projects/${project.id}`}
+						image={project.data.featured_image}
+						category={project.categoryLabel}
+					/>
+				))}
+			</div>
+		) : (
+			<div class="empty-state">
+				<h2 class="empty-state__title">No projects yet</h2>
+				<p class="empty-state__text">Create your first project in the admin panel.</p>
+				<a href="/_emdash/admin/content/projects/new" class="empty-state__link">
+					Create a project &rarr;
+				</a>
+			</div>
+		)}
+	</section>
+</Base>

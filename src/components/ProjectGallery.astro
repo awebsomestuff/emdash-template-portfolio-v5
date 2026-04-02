@@ -1,0 +1,26 @@
+---
+import { Image } from "emdash/ui";
+
+interface GalleryImage {
+	id: string;
+	src?: string;
+	alt?: string;
+	width?: number;
+	height?: number;
+}
+
+interface Props {
+	images: GalleryImage[];
+}
+
+const { images } = Astro.props;
+const count = images.length;
+const gridClass = count === 1 ? "project-gallery project-gallery--single" : "project-gallery";
+---
+{count > 0 && (
+	<div class={gridClass}>
+		{images.map((img) => (
+			<Image image={img} />
+		))}
+	</div>
+)}

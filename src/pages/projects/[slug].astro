@@ -1,0 +1,114 @@
+---
+import { getEmDashEntry, getEmDashCollection, getEntryTerms, getSeoMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+
+const { slug } = Astro.params;
+if (!slug) return Astro.redirect("/404");
+
+const { entry: project, cacheHint } = await getEmDashEntry("projects", slug);
+if (!project) return Astro.redirect("/404");
+
+Astro.cache.set(cacheHint);
+
+const seo = getSeoMeta(project, {
+	siteTitle: "Portfolio",
+	siteUrl: Astro.url.origin,
+	path: `/projects/${slug}`,
+});
+
+const categories = await getEntryTerms("projects", project.data.id, "category");
+
+// Get all projects for prev/next navigation
+const { entries: allProjects } = await getEmDashCollection("projects", {
+	orderBy: { published_at: "desc" },
+});
+
+const currentIndex = allProjects.findIndex((p) => p.id === project.id);
+const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
+const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null;
+---
+<Base
+	title={seo.title}
+	description={seo.description}
+	image={seo.ogImage}
+	content={{ collection: "projects", id: project.data.id, slug }}
+>
+	<article class="container">
+		{project.data.featured_image && (
+			<div class="project-hero" {...project.edit.featured_image}>
+				<Image image={project.data.featured_image} class="project-hero__image" />
+			</div>
+		)}
+
+		<div class="project-header">
+			<h1 class="project-header__title" {...project.edit.title}>{project.data.title}</h1>
+			{project.data.description && (
+				<p class="project-header__description" {...project.edit.description}>
+					{project.data.description}
+				</p>
+			)}
+		</div>
+
+		<div class="project-meta">
+			{project.data.client && (
+				<div class="project-meta__item">
+					<span class="project-meta__label">Client</span>
+					<span class="project-meta__value">{project.data.client}</span>
+				</div>
+			)}
+			{project.data.year && (
+				<div class="project-meta__item">
+					<span class="project-meta__label">Year</span>
+					<span class="project-meta__value">{project.data.year}</span>
+				</div>
+			)}
+			{categories.length > 0 && (
+				<div class="project-meta__item">
+					<span class="project-meta__label">Category</span>
+					<span class="project-meta__value">
+						{categories.map((cat, i) => (
+							<>
+								<a href={`/category/${cat.slug}`}>{cat.label}</a>
+								{i < categories.length - 1 && ", "}
+							</>
+						))}
+					</span>
+				</div>
+			)}
+			{project.data.project_url && (
+				<div class="project-meta__item">
+					<span class="project-meta__label">Link</span>
+					<span class="project-meta__value">
+						<a href={project.data.project_url} target="_blank" rel="noopener">
+							Visit project &rarr;
+						</a>
+					</span>
+				</div>
+			)}
+		</div>
+
+		{project.data.content && (
+			<div class="project-content">
+				<PortableText value={project.data.content} />
+			</div>
+		)}
+
+		{(prevProject || nextProject) && (
+			<nav class="project-nav">
+				{prevProject ? (
+					<a href={`/projects/${prevProject.id}`} class="project-nav__link">
+						<span class="project-nav__direction">&larr; Previous</span>
+						<span class="project-nav__title">{prevProject.data.title}</span>
+					</a>
+				) : <div />}
+				{nextProject ? (
+					<a href={`/projects/${nextProject.id}`} class="project-nav__link project-nav__link--next">
+						<span class="project-nav__direction">Next &rarr;</span>
+						<span class="project-nav__title">{nextProject.data.title}</span>
+					</a>
+				) : <div />}
+			</nav>
+		)}
+	</article>
+</Base>

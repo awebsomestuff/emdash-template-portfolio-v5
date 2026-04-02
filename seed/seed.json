@@ -1,0 +1,395 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Portfolio",
+		"description": "A minimal, elegant portfolio template for creatives and developers",
+		"author": "EmDash"
+	},
+	"settings": {
+		"title": "Alex Morrison",
+		"tagline": "Designer & developer crafting digital experiences"
+	},
+	"collections": [
+		{
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"supports": ["drafts", "revisions", "search", "seo"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+				{ "slug": "description", "label": "Description", "type": "text", "searchable": true },
+				{ "slug": "featured_image", "label": "Featured Image", "type": "image" },
+				{ "slug": "content", "label": "Content", "type": "portableText", "searchable": true },
+				{ "slug": "client", "label": "Client", "type": "string" },
+				{ "slug": "year", "label": "Year", "type": "string" },
+				{ "slug": "project_url", "label": "Project URL", "type": "string" }
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+				{ "slug": "content", "label": "Content", "type": "portableText", "searchable": true }
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Categories",
+			"labelSingular": "Category",
+			"hierarchical": true,
+			"collections": ["projects"],
+			"terms": [
+				{ "slug": "design", "label": "Design" },
+				{ "slug": "development", "label": "Development" },
+				{ "slug": "photography", "label": "Photography" },
+				{ "slug": "branding", "label": "Branding" }
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{ "type": "custom", "label": "Work", "url": "/" },
+				{ "type": "custom", "label": "About", "url": "/pages/about" }
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "footer",
+			"label": "Footer",
+			"description": "Footer widget area",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "Footer",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Built with EmDash CMS" }]
+						}
+					]
+				}
+			]
+		}
+	],
+	"content": {
+		"projects": [
+			{
+				"id": "project-meridian",
+				"slug": "meridian-brand-identity",
+				"status": "published",
+				"data": {
+					"title": "Meridian Brand Identity",
+					"description": "Complete visual identity system for a premium architecture firm, including logo, typography, color palette, and brand guidelines.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1634942537034-2531766767d1?w=1200&h=900&fit=crop",
+							"alt": "Meridian brand identity materials on dark surface",
+							"filename": "meridian-brand.jpg"
+						}
+					},
+					"client": "Meridian Architecture",
+					"year": "2025",
+					"project_url": "https://example.com/meridian",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Meridian Architecture approached us to create a visual identity that would reflect their commitment to precision, sustainability, and timeless design. The result is a brand system built on geometric clarity and natural textures." }]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "The Challenge" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "The firm needed an identity that could work across digital platforms, architectural presentations, and physical signage while maintaining a sense of understated luxury. We developed a modular system that scales from business cards to building wraps." }]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "The Solution" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "The logomark draws from architectural blueprints — a clean M constructed from intersecting lines that suggest both structure and space. The color palette pairs deep charcoal with warm stone tones, grounding the brand in materiality." }]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": ["branding"]
+				}
+			},
+			{
+				"id": "project-flux",
+				"slug": "flux-dashboard",
+				"status": "published",
+				"data": {
+					"title": "Flux Dashboard",
+					"description": "Real-time analytics dashboard for a SaaS platform, featuring live data visualization, custom charts, and a dark-mode-first interface.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=900&fit=crop",
+							"alt": "Analytics dashboard with data visualizations",
+							"filename": "flux-dashboard.jpg"
+						}
+					},
+					"client": "Flux Analytics",
+					"year": "2025",
+					"project_url": "https://example.com/flux",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Flux needed a dashboard that could handle millions of data points while remaining intuitive for non-technical users. We built a system that turns complex datasets into clear, actionable insights." }]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "Technical Approach" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Built with React and D3.js, the dashboard uses WebSocket connections for real-time updates and a custom rendering pipeline that maintains 60fps even with large datasets. The interface was designed dark-mode-first to reduce eye strain during extended monitoring sessions." }]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": ["development"]
+				}
+			},
+			{
+				"id": "project-coastal",
+				"slug": "coastal-series",
+				"status": "published",
+				"data": {
+					"title": "Coastal Series",
+					"description": "A photographic exploration of the Pacific Northwest coastline across seasons, capturing the raw beauty of sea stacks, tidal pools, and storm light.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1200&h=900&fit=crop",
+							"alt": "Dramatic Pacific coast with sea stacks at golden hour",
+							"filename": "coastal-series.jpg"
+						}
+					},
+					"client": "Personal Project",
+					"year": "2024",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "The Coastal Series is a year-long photographic project documenting the Pacific Northwest coast through every season. From the violent winter storms that reshape the shoreline to the quiet fog of summer mornings, each image captures a fleeting moment in the coast's endless transformation." }]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "Process" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Shot primarily on medium format film and complemented with digital captures for the more extreme conditions, the series prioritizes natural light and long exposures. Many images required multiple visits to the same location, waiting for the precise convergence of tide, light, and weather." }]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": ["photography"]
+				}
+			},
+			{
+				"id": "project-vertex",
+				"slug": "vertex-landing-page",
+				"status": "published",
+				"data": {
+					"title": "Vertex Landing Page",
+					"description": "High-conversion landing page for a fintech startup, designed with micro-interactions and a bold typographic system that builds trust and drives action.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=900&fit=crop",
+							"alt": "Modern landing page design on laptop screen",
+							"filename": "vertex-landing.jpg"
+						}
+					},
+					"client": "Vertex Finance",
+					"year": "2025",
+					"project_url": "https://example.com/vertex",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Vertex Finance was launching a new investment platform and needed a landing page that could communicate complex financial products simply while building the trust essential for handling people's money." }]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "Design Philosophy" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "We used generous white space, a restrained color palette, and oversized typography to create a sense of confidence and clarity. Every section was designed to answer a specific user concern, moving visitors from curiosity to conversion with minimal friction." }]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": ["design"]
+				}
+			},
+			{
+				"id": "project-aurora",
+				"slug": "aurora-mobile-app",
+				"status": "published",
+				"data": {
+					"title": "Aurora Mobile App",
+					"description": "Cross-platform mobile application for mindfulness and sleep tracking, featuring ambient soundscapes, guided sessions, and Apple Health integration.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&h=900&fit=crop",
+							"alt": "Mobile app interface showing wellness dashboard",
+							"filename": "aurora-app.jpg"
+						}
+					},
+					"client": "Aurora Wellness",
+					"year": "2024",
+					"project_url": "https://example.com/aurora",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Aurora Wellness wanted a mobile app that felt as calming to use as the mindfulness practices it teaches. We created an experience where the interface itself becomes part of the meditation — soft gradients, gentle animations, and typography that breathes." }]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "Development" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Built with React Native for cross-platform consistency, the app uses custom audio engines for seamless soundscape mixing and integrates with HealthKit and Google Fit for sleep data. The backend runs on Cloudflare Workers for global low-latency content delivery." }]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": ["development"]
+				}
+			},
+			{
+				"id": "project-botanical",
+				"slug": "botanical-collection",
+				"status": "published",
+				"data": {
+					"title": "Botanical Collection",
+					"description": "Macro photography series exploring the intricate geometries and textures of botanical specimens, shot in controlled studio conditions.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=1200&h=900&fit=crop",
+							"alt": "Detailed macro photograph of botanical specimen",
+							"filename": "botanical-collection.jpg"
+						}
+					},
+					"client": "Gallery Exhibition",
+					"year": "2024",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "The Botanical Collection strips away context to reveal the extraordinary engineering hidden in ordinary plants. Each specimen was photographed at extreme magnification, revealing fractal patterns, cellular structures, and color gradients invisible to the naked eye." }]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "Exhibition" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "The series was exhibited as large-format prints (120x90cm) at the Metropolitan Natural History Gallery. Printed on archival cotton rag paper, each image was presented without glass to allow viewers to experience the full depth and texture of the prints." }]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": ["photography"]
+				}
+			}
+		],
+		"pages": [
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "I'm Alex Morrison, a designer and developer based in Portland, Oregon. I work at the intersection of visual design and technology, creating digital experiences that are both beautiful and functional." }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{ "_type": "span", "text": "With over a decade of experience spanning brand identity, web development, and photography, I bring a multidisciplinary perspective to every project. I believe the best digital work happens when " },
+								{ "_type": "span", "text": "craft meets intention", "marks": ["em"] },
+								{ "_type": "span", "text": " — when every pixel, every interaction, every word serves a purpose." }
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "What I Do" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "I partner with startups, agencies, and established brands to solve design challenges. My work ranges from complete brand identity systems to production-ready web applications. I'm particularly drawn to projects where strong visual design and technical execution are equally important." }]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "Services" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Brand Identity & Visual Systems — Web Design & Development — UI/UX Design — Creative Direction — Photography — Front-end Engineering" }]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [{ "_type": "span", "text": "Get in Touch" }]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{ "_type": "span", "text": "I'm always open to interesting projects and collaborations. Reach out at " },
+								{ "_type": "span", "text": "hello@alexmorrison.design", "marks": ["strong"] },
+								{ "_type": "span", "text": " or find me on " },
+								{ "_type": "span", "text": "Twitter", "marks": ["strong"] },
+								{ "_type": "span", "text": " and " },
+								{ "_type": "span", "text": "Dribbble", "marks": ["strong"] },
+								{ "_type": "span", "text": "." }
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

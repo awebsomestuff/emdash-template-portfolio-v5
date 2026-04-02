@@ -1,0 +1,34 @@
+---
+interface Term {
+	slug: string;
+	label: string;
+}
+
+interface Props {
+	terms: Term[];
+	activeSlug?: string;
+	basePath?: string;
+}
+
+const { terms, activeSlug, basePath = "/category" } = Astro.props;
+const isAll = !activeSlug;
+---
+<div class="category-filter">
+	<a
+		href="/"
+		class:list={["category-filter__item", { "category-filter__item--active": isAll }]}
+	>
+		All
+	</a>
+	{terms.map((term) => (
+		<a
+			href={`${basePath}/${term.slug}`}
+			class:list={[
+				"category-filter__item",
+				{ "category-filter__item--active": activeSlug === term.slug },
+			]}
+		>
+			{term.label}
+		</a>
+	))}
+</div>

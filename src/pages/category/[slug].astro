@@ -1,0 +1,54 @@
+---
+import { getTerm, getEmDashCollection, getTaxonomyTerms, getEntryTerms } from "emdash";
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import CategoryFilter from "../../components/CategoryFilter.astro";
+
+const { slug } = Astro.params;
+const term = slug ? await getTerm("category", slug) : null;
+if (!term) return Astro.redirect("/404");
+
+const { entries: projects, cacheHint } = await getEmDashCollection("projects", {
+	where: { category: term.slug },
+	orderBy: { published_at: "desc" },
+});
+Astro.cache.set(cacheHint);
+
+const allCategories = await getTaxonomyTerms("category");
+
+const projectsWithCategory = await Promise.all(
+	projects.map(async (project) => {
+		const terms = await getEntryTerms("projects", project.data.id, "category");
+		return { ...project, categoryLabel: terms[0]?.label || null };
+	})
+);
+---
+<Base title={`${term.label} — Projects`} description={`${term.label} projects`}>
+	<div class="container">
+		<div class="archive-header">
+			<span class="archive-header__label">Category</span>
+			<h1 class="archive-header__title">{term.label}</h1>
+			<p class="archive-header__count">{projects.length} project{projects.length !== 1 ? "s" : ""}</p>
+		</div>
+
+		<CategoryFilter terms={allCategories} activeSlug={term.slug} />
+
+		{projectsWithCategory.length > 0 ? (
+			<div class="project-grid">
+				{projectsWithCategory.map((project) => (
+					<ProjectCard
+						title={project.data.title}
+						href={`/projects/${project.id}`}
+						image={project.data.featured_image}
+						category={project.categoryLabel}
+					/>
+				))}
+			</div>
+		) : (
+			<div class="empty-state">
+				<h2 class="empty-state__title">No projects in this category</h2>
+				<a href="/" class="empty-state__link">&larr; View all projects</a>
+			</div>
+		)}
+	</div>
+</Base>
